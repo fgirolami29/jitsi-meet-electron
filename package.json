@@ -15,7 +15,10 @@
     "build": "npm run type-check && node ./esbuild.js",
     "dist": "npm run build && electron-builder",
     "postinstall": "patch-package",
-    "watch": "node ./esbuild.js renderer --dev --watch"
+    "watch": "node ./esbuild.js renderer --dev --watch",
+    "dist:mac": "bash ./scripts/dist-macos.sh",
+    "dist:win": "bash ./scripts/dist-win.sh",
+    "dist:linux": "npm run build && electron-builder --linux AppImage deb --x64 --arm64 --publish never"
   },
   "engines": {
     "node": ">=24.0.0"
