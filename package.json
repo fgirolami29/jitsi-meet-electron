@@ -1,10 +1,10 @@
 {
-  "name": "jitsi-meet-electron",
+  "name": "barbagia-live-desktop",
   "version": "2026.7.0",
-  "description": "Electron application for Jitsi Meet",
+  "description": "Applicazione desktop Barbagia Live per il collegamento audiovisivo tra i musei della rete Barbagia Musei.",
   "main": "./build/main.js",
-  "productName": "Jitsi Meet",
-  "desktopName": "org.jitsi.jitsi-meet",
+  "productName": "Barbagia Live",
+  "desktopName": "it.barbagiamusei.live",
   "private": true,
   "scripts": {
     "start": "node ./esbuild.js --dev && concurrently \"npm:watch\" \"electron ./build/main.js\"",
@@ -21,8 +21,8 @@
     "node": ">=24.0.0"
   },
   "build": {
-    "appId": "org.jitsi.jitsi-meet",
-    "productName": "Jitsi Meet",
+    "appId": "it.barbagiamusei.live",
+    "productName": "Barbagia Live",
     "generateUpdatesFilesForAllChannels": true,
     "npmRebuild": false,
     "files": [
@@ -32,7 +32,7 @@
       "!main.js"
     ],
     "mac": {
-      "artifactName": "jitsi-meet.${ext}",
+      "artifactName": "Barbagia-Live-${arch}.${ext}",
       "target": [
         {
           "arch": "universal",
@@ -47,10 +47,12 @@
       "darkModeSupport": true,
       "entitlements": "resources/entitlements.mac.plist",
       "extendInfo": {
-        "NSCameraUsageDescription": "Jitsi Meet requires access to your camera in order to make video-calls.",
-        "NSMicrophoneUsageDescription": "Jitsi Meet requires access to your microphone in order to make calls (audio/video).",
-        "NSAudioCaptureUsageDescription": "Jitsi Meet can share your system audio via screensharing if you enable it.",
-        "LSMultipleInstancesProhibited": true
+        "NSCameraUsageDescription": "Barbagia Live richiede l’accesso alla fotocamera per partecipare ai collegamenti video tra i musei.",
+        "NSMicrophoneUsageDescription": "Barbagia Live richiede l’accesso al microfono per partecipare ai collegamenti audio e video.",
+        "NSAudioCaptureUsageDescription": "Barbagia Live può condividere l’audio di sistema durante la condivisione dello schermo.",
+        "LSMultipleInstancesProhibited": true,
+        "CFBundleDisplayName": "Barbagia Live",
+        "CFBundleName": "Barbagia Live"
       }
     },
     "mas": {
@@ -59,10 +61,10 @@
       "hardenedRuntime": false
     },
     "linux": {
-      "artifactName": "jitsi-meet-${arch}.${ext}",
+      "artifactName": "barbagia-live-${arch}.${ext}",
       "category": "VideoConference;AudioVideo;Audio;Video;Network",
-      "description": "Jitsi Meet Desktop App",
-      "executableName": "jitsi-meet",
+      "description": "Applicazione desktop Barbagia Live per i collegamenti audiovisivi della rete Barbagia Musei.",
+      "executableName": "barbagia-live",
       "target": [
         {
           "arch": "x64",
@@ -83,7 +85,7 @@
       ]
     },
     "win": {
-      "artifactName": "jitsi-meet.${ext}",
+      "artifactName": "Barbagia-Live-${arch}.${ext}",
       "target": [
         {
           "arch": [
@@ -103,10 +105,10 @@
     },
     "protocols": [
       {
-        "name": "jitsi-protocol",
+        "name": "Barbagia Live Protocol",
         "role": "Viewer",
         "schemes": [
-          "jitsi-meet"
+          "barbagia-live"
         ]
       }
     ]
@@ -116,16 +118,19 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git://github.com/jitsi/jitsi-meet-electron"
+    "url": "https://github.com/CodeCornTech/barbagia-live-desktop.git"
   },
   "keywords": [
-    "jingle",
+    "barbagia",
+    "barbagia-musei",
+    "musei-in-diretta",
+    "videoconferenza",
     "webrtc",
-    "xmpp",
+    "jitsi",
     "electron",
-    "jitsi-meet"
+    "codecorn"
   ],
-  "author": "Jitsi Team <support@jitsi.org>",
+  "author": "CodeCorn Technology S.R.L.S.",
   "readmeFilename": "README.md",
   "license": "Apache-2.0",
   "dependencies": {

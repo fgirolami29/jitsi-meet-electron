@@ -1,153 +1,188 @@
-# Jitsi Meet Electron
+<div align="center">
 
-Desktop application for [Jitsi Meet] built with [Electron].
+<img
+  src="app/images/logo.svg"
+  alt="Barbagia Live"
+  width="420"
+/>
 
-![](screenshot.png)
+# Barbagia Live Desktop
 
-## Features
+Applicazione desktop ufficiale per i collegamenti audiovisivi in tempo reale
+della rete **Barbagia Musei**.
 
-- [End-to-End Encryption](https://jitsi.org/blog/e2ee/) support (BETA)
-- Works with any Jitsi Meet deployment
-- Built-in auto-updates
-- Screen sharing
-- ~Remote control~ (currently [disabled](https://github.com/jitsi/jitsi-meet-electron/issues/483) due to [security issues](https://github.com/jitsi/security-advisories/blob/master/advisories/JSA-2020-0001.md))
-- Always-On-Top window
-- Support for deeplinks such as `jitsi-meet://myroom` (will open `myroom` on the configured Jitsi instance) or `jitsi-meet://jitsi.mycompany.com/myroom` (will open `myroom` on the Jitsi instance running on `jitsi.mycompany.com`)
+[![Barbagia Musei](https://img.shields.io/badge/Barbagia-Musei-02797E?style=for-the-badge)](https://www.barbagiamusei.it/)
+[![CodeCorn Technology](https://img.shields.io/badge/Developed%20by-CodeCorn%20Technology-F2AE5E?style=for-the-badge&labelColor=111111)](https://codecorn.it/)
+[![Electron](https://img.shields.io/badge/Electron-Desktop-47848F?style=for-the-badge&logo=electron&logoColor=white)](https://www.electronjs.org/)
+[![License](https://img.shields.io/badge/License-Apache--2.0-blue?style=for-the-badge)](LICENSE)
 
-## Installation
+</div>
 
-Download our latest release and you're off to the races!
+## Panoramica
 
-| Windows | macOS | GNU/Linux (AppImage) | GNU/Linux (Deb) |
-| -- | -- | -- | -- |
-| [Download](https://github.com/jitsi/jitsi-meet-electron/releases/latest/download/jitsi-meet.exe) | [Download](https://github.com/jitsi/jitsi-meet-electron/releases/latest/download/jitsi-meet.dmg) | [x64_64](https://github.com/jitsi/jitsi-meet-electron/releases/latest/download/jitsi-meet-x86_64.AppImage) [arm64](https://github.com/jitsi/jitsi-meet-electron/releases/latest/download/jitsi-meet-arm64.AppImage) | [x86_64](https://github.com/jitsi/jitsi-meet-electron/releases/latest/download/jitsi-meet-amd64.deb) [arm64](https://github.com/jitsi/jitsi-meet-electron/releases/latest/download/jitsi-meet-arm64.deb) |
+**Barbagia Live Desktop** è il client desktop dedicato al sistema
+**Musei in diretta** di Barbagia Musei.
 
-### Third-Party builds
+L’applicazione utilizza l’infrastruttura:
 
-[<img src="https://dl.flathub.org/assets/badges/flathub-badge-en.svg"
-     alt="Download On Flathub"
-     height="60">](https://flathub.org/apps/details/org.jitsi.jitsi-meet)
-
-### Homebrew
-
-For *macOS* users, you can install the application using the following command:
-
-```
-brew install --cask jitsi-meet
+```text
+https://live.barbagiamusei.it
 ```
 
-## Development
+e fornisce un ambiente desktop dedicato per:
 
-If you want to hack on this project, here is how you do it.
+* collegamenti audio e video tra musei;
+* accesso a fotocamera e microfono;
+* condivisione dello schermo e dell’audio di sistema;
+* apertura diretta delle stanze tramite deep link;
+* distribuzione nativa per macOS, Windows e GNU/Linux.
 
-<details><summary>Show building instructions</summary>
+## Deep link
 
-#### Installing dependencies
+Il protocollo personalizzato dell’applicazione è:
 
-Install Node.js 22 first (or if you use [nvm](https://github.com/nvm-sh/nvm), switch to it by running `nvm use`).
+```text
+barbagia-live://
+```
 
-<details><summary>Extra dependencies for Windows</summary>
+Esempio:
+
+```text
+barbagia-live://nome-stanza
+```
+
+## Piattaforme
+
+La configurazione di build produce pacchetti per:
+
+| Sistema   | Architetture      | Formati       |
+| --------- | ----------------- | ------------- |
+| macOS     | Universal         | DMG, ZIP      |
+| Windows   | IA-32, x64, ARM64 | NSIS          |
+| GNU/Linux | x64, ARM64        | AppImage, DEB |
+
+## Requisiti di sviluppo
+
+```text
+Node.js >= 24
+npm
+```
+
+Verifica dell’ambiente:
 
 ```bash
-npm install --global --production windows-build-tools
+node --version
+npm --version
 ```
-</details>
 
-<details><summary>Extra dependencies for GNU/Linux</summary>
-
-X11, PNG, and zlib development packages are necessary. On Debian-like systems, they can be installed as follows:
-
-```bash
-sudo apt install libx11-dev zlib1g-dev libpng-dev libxtst-dev
-```
-</details>
-
-Install all required packages:
+## Installazione
 
 ```bash
 npm install
 ```
 
-#### Starting in development mode
+La fase `postinstall` applica automaticamente le patch gestite tramite
+`patch-package`.
+
+## Avvio in sviluppo
 
 ```bash
 npm start
 ```
 
-The debugger tools are available when running in dev mode, and can be activated with keyboard shortcuts as [defined here](https://github.com/sindresorhus/electron-debug#features).
-
-They can also be displayed automatically with the application `--show-dev-tools` command line flag, or with the `SHOW_DEV_TOOLS` environment variable as shown:
+## Controlli
 
 ```bash
-SHOW_DEV_TOOLS=true npm start
+npm run lint
+npm run type-check
+npm run build
 ```
 
-#### Building the production distribution
+Correzione automatica dei problemi ESLint supportati:
+
+```bash
+npm run lint-fix
+```
+
+## Distribuzione
 
 ```bash
 npm run dist
 ```
 
-#### Working with `jitsi-meet-electron-sdk`
+Gli artefatti vengono generati nella directory:
 
-For instructions on SDK versus electron-app separation and how to set up local development using `npm link`, please refer to the [Contributing and Local Development guide in the Jitsi Handbook](https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-electron-sdk#contributing-and-local-development).
+```text
+dist/
+```
 
-#### Publishing
+## Configurazione applicativa
 
-1. Create release branch: `git checkout -b release-1-2-3`, replacing `1-2-3` with the desired release version
-2. Increment the version: `npm version patch`, replacing `patch` with `minor` or `major` as required
-3. Push release branch to github: `git push -u origin release-1-2-3`
-4. Create PR: `gh pr create`
-5. Once PR is reviewed and ready to merge, create draft Github release: `gh release create v1.2.3 --draft --title 1.2.3`, replacing `v1.2.3` and `1.2.3` with the desired release version
-6. Merge PR
-7. Github action will build binaries and attach to the draft release
-8. Test binaries from draft release
-9. If all tests are fine, publish draft release
+La configurazione principale si trova in:
 
-</details>
+```text
+app/features/config/index.ts
+```
 
-## Known issues
+Valori fondamentali:
 
-### Windows
+```text
+Nome applicazione: Barbagia Live
+Server predefinito: https://live.barbagiamusei.it
+Protocollo: barbagia-live://
+Application ID: it.barbagiamusei.live
+```
 
-A warning that the app is unsigned will show up upon first install. This is expected.
+## Asset del marchio
 
-### macOS
+```text
+app/images/logo.svg
+resources/icon.png
+resources/icon.icns
+resources/icons/512x512.png
+```
 
-None
+Gli asset sono condivisi con l’identità Barbagia Live utilizzata nelle
+applicazioni web e mobile.
 
-### GNU/Linux
+## Struttura essenziale
 
-* If you can't execute the file directly after downloading it, try running `chmod u+x ./jitsi-meet-x86_64.AppImage`
-  
-* If you experience a blank page after a Jitsi server upgrades, try removing the local cache files:
+```text
+.
+├── app/
+│   ├── features/
+│   └── images/
+├── resources/
+├── main.ts
+├── esbuild.js
+├── package.json
+└── README.md
+```
 
-  ```
-  rm -rf ~/.config/Jitsi\ Meet/
-  ```
+## Privacy e condizioni
 
-## Translations
+* [Privacy Policy](https://www.barbagiamusei.it/privacy-policy/)
+* [Musei in diretta](https://www.barbagiamusei.it/musei-in-diretta/)
 
-The JSON files contain all the strings inside the application, and can be translated [here](/app/i18n/lang).
+## Tecnologia upstream
 
-New translations require the addition of a line in [index.js](/app/i18n/index.js).
+Barbagia Live Desktop è sviluppata a partire dal progetto open source
+[Jitsi Meet Electron](https://github.com/jitsi/jitsi-meet-electron).
 
-`Localize desktop file on linux` requires the addition of a line in [package.json](/package.json).
-Please search for `Comment[hu]` as an example to help add your translation of the English string `Jitsi Meet Desktop App` for your language.
+Le componenti e le API Jitsi mantengono i rispettivi nomi tecnici upstream.
 
-## License
+## Sviluppo
 
-Apache License 2.0. See the [LICENSE] file.
+Progetto sviluppato e mantenuto da:
 
-## Community
+**CodeCorn Technology S.R.L.S.**
 
-Jitsi is built by a large community of developers. If you want to participate,
-please join the [community forum].
+* Sito: [codecorn.it](https://codecorn.it/)
+* GitHub: [CodeCornTech](https://github.com/CodeCornTech)
+* Repository: [barbagia-live-desktop](https://github.com/CodeCornTech/barbagia-live-desktop)
 
-[Jitsi Meet]: https://github.com/jitsi/jitsi-meet
-[Electron]: https://electronjs.org/
-[latest release]: https://github.com/jitsi/jitsi-meet-electron/releases/latest
-[`jitsi-meet-electron-sdk`]: https://github.com/jitsi/jitsi-meet-electron-sdk
-[`jitsi-meet-electron-sdk` `README`]: https://github.com/jitsi/jitsi-meet-electron-sdk/blob/master/README.md
-[community forum]: https://community.jitsi.org/
-[LICENSE]: LICENSE
+## Licenza
+
+Il progetto mantiene la licenza Apache 2.0 del software upstream.
+
+Consultare il file [`LICENSE`](LICENSE) per il testo completo.

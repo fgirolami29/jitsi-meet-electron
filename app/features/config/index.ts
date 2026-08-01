@@ -3,28 +3,28 @@ export default {
     /**
      * The URL with extra information about the app / service.
      */
-    aboutURL: 'https://jitsi.org/what-is-jitsi/',
+    aboutURL: 'https://www.barbagiamusei.it/musei-in-diretta/',
 
     /**
      * The URL to the source code repository.
      */
-    sourceURL: 'https://github.com/jitsi/jitsi-meet-electron',
+    sourceURL: 'https://github.com/CodeCornTech/barbagia-live-desktop',
 
     /**
      * Application name.
      */
-    appName: 'Jitsi Meet',
+    appName: 'Barbagia Live',
 
     /**
     * The prefix for application protocol.
     * You will also need to replace this in package.json.
     */
-    appProtocolPrefix: 'jitsi-meet',
+    appProtocolPrefix: 'barbagia-live',
 
     /**
-     * The default server URL of Jitsi Meet Deployment that will be used.
+     * The default Barbagia Live conferencing server URL.
      */
-    defaultServerURL: 'https://meet.jit.si',
+    defaultServerURL: 'https://live.barbagiamusei.it',
 
     /**
      * The default server Timeout in seconds.
@@ -34,15 +34,15 @@ export default {
     /**
      * URL to send feedback.
      */
-    feedbackURL: 'https://github.com/jitsi/jitsi-meet-electron/issues',
+    feedbackURL: 'https://github.com/CodeCornTech/barbagia-live-desktop/issues',
 
     /**
      * The URL of Privacy Policy Page.
      */
-    privacyPolicyURL: 'https://jitsi.org/meet/privacy',
+    privacyPolicyURL: 'https://www.barbagiamusei.it/privacy-policy/',
 
     /**
      * The URL of Terms and Conditions Page.
      */
-    termsAndConditionsURL: 'https://jitsi.org/meet/terms'
+    termsAndConditionsURL: 'https://www.barbagiamusei.it/musei-in-diretta/?termsAndConditions'
 };

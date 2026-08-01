@@ -333,7 +333,7 @@ function createJitsiMeetWindow() {
     });
 
     /**
-     * When someone tries to enter something like jitsi-meet://test
+     * When someone tries to enter something like barbagia-live://test
      *  while app is closed
      * it will trigger this event below
      */
@@ -357,7 +357,7 @@ function createWebRTCInternalsWindow() {
 /**
  * Handler for application protocol links to initiate a conference.
  *
- * @param {string} fullProtocolCall - The protocol call (e.g. jitsi-meet://test).
+ * @param {string} fullProtocolCall - The protocol call (e.g. barbagia-live://test).
  * @returns {void}
  */
 function handleProtocolCall(fullProtocolCall?: string) {
@@ -445,7 +445,7 @@ app.on('second-instance', (event, commandLine) => {
 
     /**
      * This is for windows [win32]
-     * so when someone tries to enter something like jitsi-meet://test
+     * so when someone tries to enter something like barbagia-live://test
      * while app is opened it will trigger protocol handler.
      */
     handleProtocolCall(commandLine.pop());
@@ -473,7 +473,7 @@ if (isDev && process.platform === 'win32') {
 
 /**
  * This is for mac [darwin]
- * so when someone tries to enter something like jitsi-meet://test
+ * so when someone tries to enter something like barbagia-live://test
  * it will trigger this event below
  */
 app.on('open-url', (event, data) => {

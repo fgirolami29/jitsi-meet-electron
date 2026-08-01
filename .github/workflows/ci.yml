@@ -29,10 +29,10 @@ jobs:
       with:
         name: linux-binaries
         path: |
-          dist/jitsi-meet-amd64.deb
-          dist/jitsi-meet-x86_64.AppImage
-          dist/jitsi-meet-arm64.deb
-          dist/jitsi-meet-arm64.AppImage
+          dist/barbagia-live-x64.deb
+          dist/barbagia-live-x64.AppImage
+          dist/barbagia-live-arm64.deb
+          dist/barbagia-live-arm64.AppImage
           dist/latest-linux.yml
           dist/latest-linux-arm64.yml
   build-mac:
@@ -64,8 +64,8 @@ jobs:
       with:
         name: mac-binaries
         path: |
-          dist/jitsi-meet.dmg
-          dist/jitsi-meet.zip
+          dist/Barbagia-Live-universal.dmg
+          dist/Barbagia-Live-universal.zip
           dist/latest-mac.yml
   build-windows:
     name: Windows
@@ -85,7 +85,7 @@ jobs:
       with:
         name: windows-binaries
         path: |
-          dist/jitsi-meet.exe
+          dist/Barbagia-Live-*.exe
           dist/latest.yml
   lint:
     runs-on: ubuntu-latest
