@@ -25,10 +25,10 @@ const getPadding = (props: IStyleProps) => {
 const getPrimaryStyles = (props: IStyleProps) => {
     if (props.appearance === 'primary') {
         return `
-            background: #0073e0;
+            background: #02797e;
             color: white;
-            &:hover { background: #4678ed; }
-            &:active { background: #4678ed; }
+            &:hover { background: #006666; }
+            &:active { background: #243536; }
         `;
     }
 

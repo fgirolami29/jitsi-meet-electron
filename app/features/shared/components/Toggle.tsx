@@ -22,10 +22,10 @@ const HiddenCheckbox = styled.input.attrs({ type: 'checkbox' })`
 
 const getTrackBackground = (props: { checked?: boolean; }) => {
     if (props.checked) {
-        return '#87ceeb';
+        return '#07979c';
     }
 
-    return '#6b778c';
+    return '#243536';
 };
 
 const getKnobLeft = (props: { checked?: boolean; }) => {
